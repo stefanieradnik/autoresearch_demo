@@ -1,5 +1,6 @@
 import numpy as np
-from sklearn.ensemble import ExtraTreesClassifier
+from sklearn.ensemble import ExtraTreesClassifier, VotingClassifier
+from sklearn.multiclass import OneVsRestClassifier
 
 
 def features(X):
@@ -26,6 +27,7 @@ def features(X):
 
 
 def build_model():
-    return ExtraTreesClassifier(
+    et = ExtraTreesClassifier(
         n_estimators=200, max_features=None, criterion="entropy", n_jobs=-1, random_state=42
     )
+    return VotingClassifier([("et", et), ("ovr", OneVsRestClassifier(et))], voting="soft")
