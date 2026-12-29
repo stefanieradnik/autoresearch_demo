@@ -27,5 +27,5 @@ def features(X):
 
 def build_model():
     return ExtraTreesClassifier(
-        n_estimators=200, max_features=None, n_jobs=-1, random_state=42
+        n_estimators=200, max_features=None, criterion="entropy", n_jobs=-1, random_state=42
     )
