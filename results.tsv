@@ -1,0 +1,54 @@
+nr	score	folds	seconds	status	idea
+0	0.7444	0.7394 0.7391 0.7620 0.7286 0.7527	9	baseline	ExtraTrees 200 trees, raw features
+1	0.7937	0.7939 0.7878 0.8092 0.7795 0.7980	24	keep	ExtraTrees max_features=None
+2	0.8200	0.8330 0.8182 0.8367 0.7927 0.8194	29	keep	distance/elevation combination features
+3	0.8224	0.8480 0.8114 0.8224 0.8013 0.8287	36	discard	class_weight=balanced
+4	0.7515	0.7948 0.8111 0.5438 0.7975 0.8101	141	discard	soft vote ExtraTrees + HistGradientBoosting (over 120s, fold 3 diverged)
+5	0.8287	0.8391 0.8153 0.8431 0.8095 0.8366	21	keep	one-hot soil/wilderness collapsed to ordinal codes
+6	0.8317	0.8490 0.8211 0.8394 0.8110 0.8380	22	keep	criterion=entropy (borderline: exactly +0.0030 as reported)
+7	0.8165	0.8397 0.8061 0.8124 0.7929 0.8314	51	discard	soft vote ExtraTrees + RandomForest(100, max_features=0.5)
+8	0.8380	0.8383 0.8366 0.8561 0.8232 0.8359	19	discard	prior-corrected predictions, proba/prior^0.25 (only 3 of 5 folds improved)
+9	0.8240	0.8377 0.8127 0.8337 0.7990 0.8369	24	discard	more elevation interactions (vhyd, roads, fire)
+10	0.8323	0.8472 0.8230 0.8312 0.8251 0.8348	20	discard	drop hillshade columns
+0	0.8317	0.8490 0.8211 0.8394 0.8110 0.8380	23	baseline	continue from exp 6 (current best)
+11	0.6997	0.8165 0.7706 0.7927 0.7656 0.3532	51	discard	LightGBM alone (300 trees, 63 leaves)
+12	0.8061	0.8282 0.7979 0.8177 0.7763 0.8104	85	discard	soft vote ExtraTrees + XGBoost (300 trees, depth 8)
+13	0.8169	0.8376 0.8087 0.8230 0.7914 0.8238	24	discard	soft vote ExtraTrees + scaled 5-NN (weights 3:1)
+14	0.8296	0.8407 0.8082 0.8336 0.8217 0.8440	22	discard	aspect as sin/cos
+15	0.8343	0.8503 0.8207 0.8467 0.8124 0.8414	67	discard	600 trees instead of 200
+16	0.8284	0.8442 0.8150 0.8424 0.8011 0.8391	22	discard	drop raw aspect and slope
+17	0.8196	0.8392 0.8171 0.8271 0.7956 0.8187	25	discard	add cross-fitted target encoding of the soil code
+18	0.8298	0.8430 0.8264 0.8383 0.8041 0.8370	69	discard	one-vs-rest ExtraTrees
+19	0.8208	0.8368 0.8109 0.8191 0.8095 0.8279	92	discard	one-vs-one ExtraTrees
+20	0.8332	0.8440 0.8357 0.8337 0.8194 0.8332	22	discard	SMOTE-style oversampling of rare classes to 1000 rows
+21	0.8282	0.8496 0.8212 0.8429 0.8023 0.8251	18	discard	max_features=0.7 for more diverse trees
+22	0.8384	0.8415 0.8404 0.8517 0.8245 0.8337	20	discard	milder prior correction, proba/prior^0.15
+23	0.8206	0.8457 0.8053 0.8216 0.7933 0.8371	23	discard	sun exposure features (hillshade sum/diff, slope-aspect adjusted elevation)
+24	0.8164	0.8306 0.8257 0.8244 0.7959 0.8056	314	discard	soft vote ExtraTrees + MLP on one-hot scaled input (weights 2:1)
+25	0.8229	0.8389 0.8190 0.8246 0.8054 0.8267	22	discard	min_samples_split=4
+26	0.8317	0.8284 0.8201 0.8361 0.8288 0.8452	24	discard	order soil codes by mean elevation (learned in pipeline)
+27	0.8243	0.8386 0.8034 0.8276 0.8057 0.8459	20	discard	remove the four hydrology +/- road/fire features
+28	0.8295	0.8489 0.8154 0.8370 0.8037 0.8424	22	discard	combined wilderness x soil code
+29	0.8389	0.8426 0.8378 0.8560 0.8253 0.8331	82	discard	600 trees combined with prior correction ^0.15 (exp 15 + 22)
+30	0.8356	0.8454 0.8231 0.8474 0.8180 0.8440	88	keep	soft vote multiclass ExtraTrees + one-vs-rest ExtraTrees
+31	0.8260	0.8354 0.8138 0.8379 0.8235 0.8193	29	discard	add 5 PCA components of the scaled features (oblique splits)
+32	0.8301	0.8504 0.8160 0.8255 0.8130 0.8453	43	discard	soft vote entropy ExtraTrees + balanced gini ExtraTrees
+33	0.8368	0.8499 0.8256 0.8431 0.8184 0.8472	94	discard	weaker hydrology slope in elev_minus_hhyd (0.1 instead of 0.2)
+34	0.8374	0.8481 0.8239 0.8405 0.8255 0.8489	93	discard	mean distance to water, road and fire
+35	0.8035	0.8188 0.8000 0.8056 0.7825 0.8105	90	discard	bootstrap with balanced_subsample weights
+36	0.8372	0.8403 0.8344 0.8546 0.8187 0.8382	90	discard	prior correction ^0.15 on the exp 30 blend
+37	0.8344	0.8501 0.8280 0.8402 0.8105 0.8435	95	discard	mean distance + weaker hydrology slope (exp 33 + 34)
+38	0.8338	0.8418 0.8235 0.8531 0.8196 0.8311	92	discard	one-vs-rest half sees soil codes ordered by mean elevation
+39	0.8275	0.8424 0.8152 0.8341 0.8012 0.8444	150	discard	add XGBoost as a low-weight third voter (3:3:1)
+40	0.8354	0.8463 0.8191 0.8463 0.8173 0.8480	202	discard	400 trees per forest in the best model
+0	0.8356	0.8454 0.8231 0.8474 0.8180 0.8440	95	baseline	continue from exp 30 (current best), focus on neural networks
+41	0.7939	0.7929 0.7821 0.8132 0.7832 0.7979	184	discard	neural net alone: 4-member MLP ensemble on binned embeddings, 40 epochs
+42	0.8273	0.8380 0.8162 0.8400 0.8053 0.8371	289	discard	add the neural net as an equal third voter to the forests
+43	0.8314	0.8406 0.8241 0.8419 0.8134 0.8370	206	discard	forests + neural net whose vote favours rare classes (prior^0.5, 30 epochs)
+44	0.8018	0.8012 0.8065 0.8186 0.7752 0.8076	262	discard	bigger neural net alone: 3x384, 2 members, 50 epochs
+45	0.8385	0.8413 0.8371 0.8485 0.8174 0.8483	207	discard	forests + fully prior-corrected neural net at half weight (2:2:1)
+46	0.7920	0.7969 0.7911 0.8100 0.7757 0.7863	286	discard	bigger neural net alone with finer input bins (128 bins, 12-dim embeddings)
+47	0.8414	0.8434 0.8375 0.8581 0.8242 0.8439	238	discard	exp 45 blend with the bigger 3x384 net (2 members, 30 epochs)
+48	0.8385	0.8417 0.8319 0.8515 0.8222 0.8451	239	discard	exp 47 blend with coarser input bins (12)
+49	0.8372	0.8424 0.8338 0.8495 0.8194 0.8408	251	discard	exp 47 blend with milder prior correction in the net (^0.75)
+50	0.8384	0.8437 0.8363 0.8572 0.8204 0.8345	247	discard	exp 47 blend with more weight on the net (3:3:2)
