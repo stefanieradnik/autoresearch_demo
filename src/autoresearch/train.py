@@ -18,6 +18,10 @@ def features(X):
     X["hyd_minus_road"] = h_hyd - road
     X["hyd_plus_fire"] = h_hyd + fire
     X["hyd_minus_fire"] = h_hyd - fire
+    for prefix in ("Soil_Type", "Wilderness_Area"):
+        cols = [c for c in X.columns if c.startswith(prefix)]
+        X[prefix] = X[cols].to_numpy().argmax(axis=1)
+        X = X.drop(columns=cols)
     return X
 
 
